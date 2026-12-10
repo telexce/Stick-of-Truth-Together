@@ -8,8 +8,6 @@ Queremos que dos personas puedan compartir una partida desde sus propios equipos
 
 ## Dónde estamos
 
-Dónde estamos
-
 En la prueba más reciente, realizada en la guarida de Cartman, el motor creó un segundo actor con el registro interno _player_2 e inicializó sus estadísticas. Durante 20 segundos, el mod pudo localizarlo en la tabla de objetos del juego. Al terminar, comprobó que se retiró el actor con el mismo identificador que había recibido al crearse. Sin embargo, durante esos 20 segundos no vimos un segundo personaje en pantalla. Por eso la prueba visual sigue abierta.
 
 Para llegar hasta ahí, comprobamos tres cosas dentro del juego:
