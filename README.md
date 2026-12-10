@@ -4,7 +4,7 @@ Diario de desarrollo de un proyecto de fans que explora cómo jugar *South Park:
 
 ## Qué queremos conseguir
 
-Queremos que dos personas puedan compartir una partida desde sus propios equipos, cada una con su personaje. Un ejemplo de lo que buscamos es que un jugador pueda quedarse en la guarida de Cartman mientras el otro sale a la cocina, y que después puedan volver a encontrarse.
+Queremos que dos personas puedan compartir una partida desde sus propios equipos, cada una con su personaje. Un ejemplo de lo que buscamos es que un jugador pueda quedarse en la base de Cartman Kupa Keep mientras el otro sale a la cocina, y que después puedan volver a encontrarse.
 
 ## Dónde estamos
 
