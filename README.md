@@ -1,5 +1,3 @@
-# Stick-of-Truth-Together
-Diario de desarrollo de un mod cooperativo no oficial para dos jugadores en South Park: The Stick of Truth para PC.
 # Stick of Truth Together (SOTT)
 
 Diario de desarrollo de un proyecto de fans que explora cómo jugar *South Park: The Stick of Truth* en cooperativo entre dos personas en PC.
@@ -10,11 +8,21 @@ Queremos que dos personas puedan compartir una partida desde sus propios equipos
 
 ## Dónde estamos
 
-El proyecto está en fase experimental. Ya podemos distinguir cuándo el jugador está en el menú y cuándo ha cargado una partida. También hemos registrado cambios de lugar al recorrer la casa del protagonista y la guarida de Cartman.
+Dónde estamos
 
-El reto actual es conseguir que aparezca un segundo personaje visible junto al primero. En las pruebas todavía no lo hemos visto en pantalla. Ese es el próximo hito. Aún no hay una versión cooperativa disponible para descargar.
+En la prueba más reciente, realizada en la guarida de Cartman, el motor creó un segundo actor con el registro interno _player_2 e inicializó sus estadísticas. Durante 20 segundos, el mod pudo localizarlo en la tabla de objetos del juego. Al terminar, comprobó que se retiró el actor con el mismo identificador que había recibido al crearse. Sin embargo, durante esos 20 segundos no vimos un segundo personaje en pantalla. Por eso la prueba visual sigue abierta.
 
-En este repositorio iremos contando qué probamos, qué vimos dentro del juego y qué queda por resolver.
+Para llegar hasta ahí, comprobamos tres cosas dentro del juego:
+
+Detección del jugador. El mod distingue el menú principal, los ajustes y una partida cargada. También detecta cuándo el personaje desaparece al cambiar de lugar y reconoce el nuevo objeto que lo representa tras la carga. Esto importa porque, incluso al volver a la misma guarida, el motor puede crear otro objeto para el mismo protagonista.
+
+Cambios de lugar. En la casa del protagonista pudimos distinguir el paso del dormitorio al pasillo y al salón. En la guarida, el juego también desplaza al personaje durante algunas escenas y después lo devuelve al punto de partida. En los casos probados, el mod distinguió esos desplazamientos de un cambio de sección.
+
+Actualización del juego. Identificamos un punto del ciclo del motor que se ejecuta en el hilo principal. En la guarida lo medimos unas 30 veces por segundo, una vez por ciclo, tanto al caminar como con la pausa abierta. Desde ese punto se hizo la prueba de creación del segundo actor.
+
+El próximo hito es ver al segundo personaje junto al primero. La pista actual es su apariencia. El registro _player_2 tiene vacío el campo que en los compañeros habituales indica qué apariencia usar, y en el actor de prueba tampoco encontramos el componente que podría proporcionársela por otra vía. Aún queda por comprobar si eso explica que fuera invisible o si falta otro paso para que el motor lo dibuje.
+
+Esta prueba se hizo en un solo equipo. La conexión entre dos jugadores y el control del segundo personaje siguen pendientes. Aún no hay una versión cooperativa disponible para descargar.
 
 ## Créditos y derechos
 
