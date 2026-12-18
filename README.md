@@ -2,25 +2,40 @@
 
 Diario de desarrollo de un proyecto de fans que explora cómo jugar *South Park: The Stick of Truth* en cooperativo entre dos personas en PC.
 
+## Ya se ve el segundo personaje
+
+**17 de diciembre de 2026 · Novena prueba en la guarida de Cartman**
+
+![Un niño de chaqueta roja aparece a la izquierda del protagonista con afro, parpadea y desaparece mientras el protagonista permanece en su sitio.](media/kupa-keep-y0i.gif)
+
+En la grabación, el personaje de chaqueta roja aparece a la escala correcta desde el primer fotograma. Se queda junto al protagonista durante casi diez segundos, parpadea y mueve los ojos. Al terminar la prueba, el juego lo retira sin dejar rastro en pantalla.
+
+**La prueba se hizo en un solo PC.** El segundo personaje usa una apariencia de prueba y todavía no recibe órdenes de otro jugador. Aún no hay una versión cooperativa disponible para descargar.
+
+## Cómo llegamos hasta aquí
+
+- **Crear el personaje.** Al principio podíamos localizar al segundo personaje en la memoria del juego durante 20 segundos, pero no se veía en pantalla.
+- **Hacerlo visible.** Al activar la colocación en escena, apareció con animación de reposo. Medía más del triple que el protagonista.
+- **Ajustar el tamaño.** Primero conseguimos que pasara de gigante a tamaño normal en un solo fotograma. En la novena prueba activamos la colocación y la escala a la vez. El vídeo original a 60 FPS muestra que ya aparece con el tamaño correcto.
+
+<details>
+<summary>Qué más comprobamos dentro del juego</summary>
+
+El mod distingue el menú, los ajustes y la partida. Cuando el juego vuelve a crear al protagonista tras una carga, podemos identificar el nuevo objeto que lo representa.
+
+En la casa del protagonista distinguimos el paso del dormitorio al pasillo y al salón. En la guarida también pudimos distinguir los desplazamientos de una escena de un cambio de zona.
+
+La prueba se ejecuta desde el hilo principal del juego, unas 30 veces por segundo en la guarida. Tras retirar al segundo personaje, comprobamos que su identificador ya no correspondía a un objeto activo y que el protagonista, el grupo y la cámara conservaban su estado.
+
+</details>
+
+## Próximo paso
+
+Queremos que el segundo personaje camine hacia un punto por su cuenta mientras el protagonista permanece quieto. Tendremos que comprobar por separado si se desplaza, si gira y si reproduce la animación de marcha.
+
 ## Qué queremos conseguir
 
 Queremos que dos personas puedan compartir una partida desde sus propios equipos, cada una con su personaje. Un ejemplo de lo que buscamos es que un jugador pueda quedarse en la base de Cartman (Kupa Keep) mientras el otro sale a la cocina, y que después puedan volver a encontrarse.
-
-## Dónde estamos
-
-En la prueba más reciente, realizada en la base de Cartman (Kupa Keep), el motor creó un segundo actor con el registro interno _player_2 e inicializó sus estadísticas. Durante 20 segundos, el mod pudo localizarlo en la tabla de objetos del juego. Al terminar, comprobó que se retiró el actor con el mismo identificador que había recibido al crearse. Sin embargo, durante esos 20 segundos no vimos un segundo personaje en pantalla. Por eso la prueba visual sigue abierta.
-
-Para llegar hasta ahí, comprobamos tres cosas dentro del juego:
-
-Detección del jugador. El mod distingue el menú principal, los ajustes y una partida cargada. También detecta cuándo el personaje desaparece al cambiar de lugar y reconoce el nuevo objeto que lo representa tras la carga. Esto importa porque, incluso al volver a la misma guarida, el motor puede crear otro objeto para el mismo protagonista.
-
-Cambios de lugar. En la casa del protagonista pudimos distinguir el paso del dormitorio al pasillo y al salón. En la guarida, el juego también desplaza al personaje durante algunas escenas y después lo devuelve al punto de partida. En los casos probados, el mod distinguió esos desplazamientos de un cambio de sección.
-
-Actualización del juego. Identificamos un punto del ciclo del motor que se ejecuta en el hilo principal. En la guarida lo medimos unas 30 veces por segundo, una vez por ciclo, tanto al caminar como con la pausa abierta. Desde ese punto se hizo la prueba de creación del segundo actor.
-
-El próximo hito es ver al segundo personaje junto al primero. La pista actual es su apariencia. El registro _player_2 tiene vacío el campo que en los compañeros habituales indica qué apariencia usar, y en el actor de prueba tampoco encontramos el componente que podría proporcionársela por otra vía. Aún queda por comprobar si eso explica que fuera invisible o si falta otro paso para que el motor lo dibuje.
-
-Esta prueba se hizo en un solo equipo. La conexión entre dos jugadores y el control del segundo personaje siguen pendientes. Aún no hay una versión cooperativa disponible para descargar.
 
 ## Créditos y derechos
 
