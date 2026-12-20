@@ -2,7 +2,25 @@
 
 Diario de desarrollo de un proyecto de fans que explora cómo jugar *South Park: The Stick of Truth* en cooperativo entre dos personas en PC.
 
-## Ya se ve el segundo personaje
+## 🎉 El segundo personaje ha dado sus primeros pasos
+
+**20 de diciembre de 2026 · Decimoquinta prueba en la guarida de Cartman**
+
+![A cámara lenta, el niño de chaqueta roja se gira hacia el protagonista con afro, camina hasta acercarse y se detiene.](media/primeros-pasos-y0j.gif)
+
+*Imagen a cámara lenta.*
+
+¡Ya camina! El protagonista se alejó y, por primera vez, el segundo personaje lo siguió. Se giró hacia él, anduvo con las animaciones originales del juego y se paró solo al acercarse.
+
+No le dimos ninguna orden de movimiento. El juego lo trató como a un compañero, con el protagonista como líder, y su propia inteligencia artificial decidió cuándo echar a andar y cuándo parar. Recorrió 2,0076 unidades del juego. Al terminar la prueba se retiró correctamente, sin anomalías en el registro. El vídeo coincide con los datos.
+
+### Qué significa para el cooperativo
+
+Hasta ahora el segundo personaje solo podía aparecer y quedarse quieto. Ahora sabemos que puede moverse por el escenario usando los sistemas del propio juego: girar, caminar, animarse y detenerse. Es una base importante para que algún día lo maneje otra persona.
+
+**Todavía no es el jugador 2.** Nadie lo controla: sigue al protagonista por su cuenta. La prueba se hizo en un solo PC, en una sola escena y con una apariencia de prueba. Falta el control independiente y la conexión entre dos equipos, y aún no hay una versión cooperativa para descargar.
+
+## Antes de caminar: verlo en pantalla
 
 **17 de diciembre de 2026 · Novena prueba en la guarida de Cartman**
 
@@ -10,13 +28,12 @@ Diario de desarrollo de un proyecto de fans que explora cómo jugar *South Park:
 
 En la grabación, el personaje de chaqueta roja aparece a la escala correcta desde el primer fotograma. Se queda junto al protagonista durante casi diez segundos, parpadea y mueve los ojos. Al terminar la prueba, el juego lo retira sin dejar rastro en pantalla.
 
-**La prueba se hizo en un solo PC.** El segundo personaje usa una apariencia de prueba y todavía no recibe órdenes de otro jugador. Aún no hay una versión cooperativa disponible para descargar.
-
 ## Cómo llegamos hasta aquí
 
 - **Crear el personaje.** Al principio podíamos localizar al segundo personaje en la memoria del juego durante 20 segundos, pero no se veía en pantalla.
 - **Hacerlo visible.** Al activar la colocación en escena, apareció con animación de reposo. Medía más del triple que el protagonista.
 - **Ajustar el tamaño.** Primero conseguimos que pasara de gigante a tamaño normal en un solo fotograma. En la novena prueba activamos la colocación y la escala a la vez. El vídeo original a 60 FPS muestra que ya aparece con el tamaño correcto.
+- **Verlo caminar.** En la decimoquinta prueba alejamos al protagonista poco a poco, hasta la distancia a la que un compañero del juego empieza a seguir a su líder. El segundo personaje reaccionó y fue tras él.
 
 <details>
 <summary>Qué más comprobamos dentro del juego</summary>
@@ -31,7 +48,7 @@ La prueba se ejecuta desde el hilo principal del juego, unas 30 veces por segund
 
 ## Próximo paso
 
-Queremos que el segundo personaje camine hacia un punto por su cuenta mientras el protagonista permanece quieto. Tendremos que comprobar por separado si se desplaza, si gira y si reproduce la animación de marcha.
+Seguir al protagonista es un comportamiento automático del juego. El siguiente reto es poder decidir nosotros adónde va el segundo personaje, aunque el protagonista se quede quieto. Ese control independiente es imprescindible antes de que otra persona pueda manejarlo.
 
 ## Qué queremos conseguir
 
