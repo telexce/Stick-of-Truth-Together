@@ -13,6 +13,10 @@ Las entradas van de la más reciente a la más antigua. La presentación del pro
 
 **22 de diciembre de 2026 · Pruebas 16 a 26 en la guarida de Cartman**
 
+![A cámara lenta, el protagonista con afro y el niño de chaqueta roja se ponen de espaldas y suben juntos; después se dan la vuelta y bajan a la vez.](media/movimiento-simultaneo-b5r7.gif)
+
+*Prueba 26, a la mitad de la velocidad real.*
+
 Una mano en `W` y `S`. La otra en el `8` y el `5` del teclado numérico. En la pantalla, el protagonista y el segundo personaje suben juntos, se dan la vuelta juntos y bajan juntos. Cada uno obedece a sus propias teclas.
 
 Empezamos el 2 de diciembre sin saber si el juego admitiría un segundo personaje. Veinte días después hay dos, y se mueven a la vez.

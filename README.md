@@ -14,9 +14,9 @@ Es una demostración corta, en una sola escena y dentro de un experimento contro
 
 **[Lee cómo llegamos hasta aquí en el diario →](DIARIO.md#dos-jugadores-un-solo-south-park)**
 
-![A cámara lenta, el niño de chaqueta roja se gira hacia el protagonista con afro, camina hasta acercarse y se detiene.](media/primeros-pasos-y0j.gif)
+![A cámara lenta, el protagonista con afro y el niño de chaqueta roja se ponen de espaldas y suben juntos; después se dan la vuelta y bajan a la vez.](media/movimiento-simultaneo-b5r7.gif)
 
-*Imagen a cámara lenta del 20 de diciembre, cuando el segundo personaje caminó por primera vez siguiendo al protagonista. Es anterior al control independiente.*
+*Prueba 26, a la mitad de la velocidad real. Cada personaje responde a sus propias teclas.*
 
 ## En qué punto está cada cosa
 
