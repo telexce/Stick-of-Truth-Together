@@ -1,58 +1,75 @@
 # Stick of Truth Together (SOTT)
 
-Diario de desarrollo de un proyecto de fans que explora cómo jugar *South Park: The Stick of Truth* en cooperativo entre dos personas en PC.
+**Un proyecto de fans para jugar *South Park: The Stick of Truth* entre dos personas.** El juego original de 2014 es para una sola. Queremos que un segundo jugador pueda entrar en la misma aventura con su propio personaje.
 
-## 🎉 El segundo personaje ha dado sus primeros pasos
+> **Estado: experimental.** Todavía no hay una versión para descargar ni una campaña cooperativa que se pueda jugar. Aquí contamos cómo avanza.
 
-**20 de diciembre de 2026 · Decimoquinta prueba en la guarida de Cartman**
+## Lo que ya hemos conseguido
+
+### Dos personajes reales del motor original, controlados por separado y moviéndose a la vez dentro del juego
+
+El 22 de diciembre de 2026, en la guarida de Cartman, el protagonista y un segundo personaje caminaron al mismo tiempo, cada uno con sus propias teclas. El segundo personaje no es una imagen superpuesta: usa el movimiento y las animaciones del propio juego.
+
+Es una demostración corta, en una sola escena y dentro de un experimento controlado. Pero era la gran duda del proyecto, y la respuesta es que se puede.
+
+**[Lee cómo llegamos hasta aquí en el diario →](DIARIO.md#dos-jugadores-un-solo-south-park)**
 
 ![A cámara lenta, el niño de chaqueta roja se gira hacia el protagonista con afro, camina hasta acercarse y se detiene.](media/primeros-pasos-y0j.gif)
 
-*Imagen a cámara lenta.*
+*Imagen a cámara lenta del 20 de diciembre, cuando el segundo personaje caminó por primera vez siguiendo al protagonista. Es anterior al control independiente.*
 
-¡Ya camina! El protagonista se alejó y, por primera vez, el segundo personaje lo siguió. Se giró hacia él, anduvo con las animaciones originales del juego y se paró solo al acercarse.
+## En qué punto está cada cosa
 
-No le dimos ninguna orden de movimiento. El juego lo trató como a un compañero, con el protagonista como líder, y su propia inteligencia artificial decidió cuándo echar a andar y cuándo parar. Recorrió 2,0076 unidades del juego. Al terminar la prueba se retiró correctamente, sin anomalías en el registro. El vídeo coincide con los datos.
+| Función | Estado |
+|---|---|
+| Segundo personaje visible, animado y a su tamaño correcto | ✅ Comprobado en el juego |
+| Movimiento independiente del protagonista | ✅ Comprobado en el juego |
+| Dos personajes en movimiento a la vez, cada uno con sus teclas | ✅ Comprobado en el juego, en tramos cortos |
+| Misma velocidad que el protagonista | ✅ Comprobado en el juego |
+| Quitar al segundo personaje de forma segura al cambiar de zona | 🔧 Siguiente objetivo |
+| Sesión verificada con dos personas jugando | ⏳ Pendiente |
+| Explorar juntos y cambiar de zona acompañados | ⏳ Pendiente |
+| Mandos | ⏳ Pendiente |
+| Combate entre dos | ⏳ Pendiente |
+| Diálogos, escenas, misiones y partida guardada compartida | ⏳ Pendiente |
+| Juego en línea | 🔭 Más adelante; solo existe el diseño |
 
-### Qué significa para el cooperativo
-
-Hasta ahora el segundo personaje solo podía aparecer y quedarse quieto. Ahora sabemos que puede moverse por el escenario usando los sistemas del propio juego: girar, caminar, animarse y detenerse. Es una base importante para que algún día lo maneje otra persona.
-
-**Todavía no es el jugador 2.** Nadie lo controla: sigue al protagonista por su cuenta. La prueba se hizo en un solo PC, en una sola escena y con una apariencia de prueba. Falta el control independiente y la conexión entre dos equipos, y aún no hay una versión cooperativa para descargar.
-
-## Antes de caminar: verlo en pantalla
-
-**17 de diciembre de 2026 · Novena prueba en la guarida de Cartman**
-
-![Un niño de chaqueta roja aparece a la izquierda del protagonista con afro, parpadea y desaparece mientras el protagonista permanece en su sitio.](media/kupa-keep-y0i.gif)
-
-En la grabación, el personaje de chaqueta roja aparece a la escala correcta desde el primer fotograma. Se queda junto al protagonista durante casi diez segundos, parpadea y mueve los ojos. Al terminar la prueba, el juego lo retira sin dejar rastro en pantalla.
-
-## Cómo llegamos hasta aquí
-
-- **Crear el personaje.** Al principio podíamos localizar al segundo personaje en la memoria del juego durante 20 segundos, pero no se veía en pantalla.
-- **Hacerlo visible.** Al activar la colocación en escena, apareció con animación de reposo. Medía más del triple que el protagonista.
-- **Ajustar el tamaño.** Primero conseguimos que pasara de gigante a tamaño normal en un solo fotograma. En la novena prueba activamos la colocación y la escala a la vez. El vídeo original a 60 FPS muestra que ya aparece con el tamaño correcto.
-- **Verlo caminar.** En la decimoquinta prueba alejamos al protagonista poco a poco, hasta la distancia a la que un compañero del juego empieza a seguir a su líder. El segundo personaje reaccionó y fue tras él.
-
-<details>
-<summary>Qué más comprobamos dentro del juego</summary>
-
-El mod distingue el menú, los ajustes y la partida. Cuando el juego vuelve a crear al protagonista tras una carga, podemos identificar el nuevo objeto que lo representa.
-
-En la casa del protagonista distinguimos el paso del dormitorio al pasillo y al salón. En la guarida también pudimos distinguir los desplazamientos de una escena de un cambio de zona.
-
-La prueba se ejecuta desde el hilo principal del juego, unas 30 veces por segundo en la guarida. Tras retirar al segundo personaje, comprobamos que su identificador ya no correspondía a un objeto activo y que el protagonista, el grupo y la cámara conservaban su estado.
-
-</details>
-
-## Próximo paso
-
-Seguir al protagonista es un comportamiento automático del juego. El siguiente reto es poder decidir nosotros adónde va el segundo personaje, aunque el protagonista se quede quieto. Ese control independiente es imprescindible antes de que otra persona pueda manejarlo.
+«Comprobado en el juego» significa que lo hemos visto funcionar en una prueba real y que los registros lo confirman. No significa que esté listo para usarse.
 
 ## Qué queremos conseguir
 
-Queremos que dos personas puedan compartir una partida desde sus propios equipos, cada una con su personaje. Un ejemplo de lo que buscamos es que un jugador pueda quedarse en la base de Cartman (Kupa Keep) mientras el otro sale a la cocina, y que después puedan volver a encontrarse.
+La primera versión completa, **SOTT 1.0**, será **cooperativo local para dos jugadores**:
+
+- una computadora, una copia del juego abierta y una pantalla compartida;
+- dos personajes, cada uno con su jugador;
+- los dos en la misma zona, con una historia y una partida guardada en común;
+- exploración, combate, diálogos y progreso juntos.
+
+El juego en línea sigue siendo un objetivo para después. Los pasos están en la [hoja de ruta](HOJA_DE_RUTA.md). No tenemos fecha de lanzamiento.
+
+## Compatibilidad
+
+| | Verificado hasta ahora |
+|---|---|
+| Juego | *South Park: The Stick of Truth* (2014), versión de Steam para Windows, compilación 228353 |
+| Sistema | Windows 11, en un único PC |
+| Escena | La guarida de Cartman (Kupa Keep) |
+| Controles | Un teclado: `WASD` y teclado numérico |
+
+No hemos comprobado otras versiones del juego, otros sistemas ni mandos. El proyecto no tiene relación con *The Fractured But Whole*, que usa otro motor.
+
+## Preguntas frecuentes
+
+**¿Puedo descargarlo?** Todavía no. Lo que existe solo sirve para nuestras pruebas y no está preparado para otras personas.
+
+**¿Hará falta tener el juego?** Sí, una copia legítima. El proyecto no distribuye el juego ni sus archivos.
+
+**¿Es seguro para mis partidas?** Protegerlas es nuestra primera prioridad. Probamos en una copia aparte y comprobamos después de cada prueba que las partidas guardadas no han cambiado.
+
+## Documentos
+
+- [Diario de desarrollo](DIARIO.md): la historia del proyecto, prueba a prueba.
+- [Hoja de ruta](HOJA_DE_RUTA.md): qué falta y en qué orden.
 
 ## Créditos y derechos
 
